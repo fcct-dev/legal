@@ -6,7 +6,7 @@ permalink: /privacy/
 
 # Privacy Policy — Fraud Call Center Tycoon
 
-**Effective date:** 2026-07-12
+**Effective date:** 2026-08-03
 **Publisher:** FCCT Studio
 **Contact:** [fcct.support@gmail.com](mailto:fcct.support@gmail.com)
 **App package:** `com.fcctstudio.callcentertycoon`
@@ -30,11 +30,11 @@ We collect only the minimum needed to run the game, keep it working, and improve
 | **Account** | Firebase Auth user ID (uid — anonymous by default, or linked to your email or Google account if you choose to sign in), email if you use Email sign-in, Google account ID if you use Google Sign-In | Log you in, sync your save across devices | Until you delete your account or 24 months of inactivity |
 | **Save data** | Your in-game progress: cash balances, workers, upgrades, schemes, timestamps | Cloud-save so you don't lose progress if you switch devices | Same as account |
 | **Gameplay telemetry** | Session start / session end (with per-session aggregates: total taps, crits, mammoths spawned/closed/expired, payout totals and max, closes by role, purchases counter), random session ID, Firebase uid, app version, platform, language, sign-in provider, game stage, and rare event records (raid outcomes, prison events, laundering unlocks, prestige, shop/boost purchases, meta-scam outcomes, short client error messages) | Understand which features work, tune game balance, debug problems, and prevent abuse | Up to 14 months, then deleted or aggregated where feasible |
-| **Advertising data** | Android Advertising ID (AAID), consent status, rewarded-ad placement, ad interaction/reward status | Only when real rewarded ads are enabled in a future release (see §4). **In the current release ads are not integrated; we do not read AAID and no ad SDK is initialized.** | Handled mainly by Google AdMob under Google's policies once ads are live; we keep only minimal placement/reward records if needed |
+| **Advertising data** | Android Advertising ID (AAID), consent status, rewarded-ad placement, ad interaction/reward status | Showing optional rewarded video ads you choose to watch (see §4). The Google Mobile Ads SDK is initialized in the current release and may read the AAID — but **only after** the consent step permits an ad request. | Handled mainly by Google AdMob under Google's policies; we keep only minimal placement/reward records if needed |
 | **Approximate location** | Country/region inferred by service providers from IP address (not GPS) | Regional ad consent/compliance when ads are enabled | Session-only or as retained by the relevant provider |
 | **Device/app info** | Platform, app version, language; ad providers may also receive device model/OS info when ads are enabled | Debugging, compatibility, ad delivery, fraud prevention | Up to 14 months for our telemetry; provider retention varies |
 
-**We do NOT collect or access:** your device's precise GPS location, real phone contacts, real call logs, SMS/text messages, photos, microphone input, web browsing history, or the Android Advertising ID (until ads are integrated in a future release).
+**We do NOT collect or access:** your device's precise GPS location, real phone contacts, real call logs, SMS/text messages, photos, microphone input, or web browsing history. The Android Advertising ID is not read by us directly — it is handled by the Google Mobile Ads SDK for ad delivery, and only once the consent step allows an ad request.
 
 ## 3. Legal bases (GDPR, if you're in the EEA/UK)
 
@@ -47,9 +47,14 @@ We collect only the minimum needed to run the game, keep it working, and improve
 
 FCCT is designed to show **optional rewarded video ads** — short videos you choose to watch in exchange for in-game bonuses. We do NOT show forced interstitials or banners.
 
-**Current release status: ads are NOT integrated.** No ad SDK is loaded, no Android Advertising ID (AAID) is read, and no ad-network requests are made. Rewarded-ad UI (buttons like "Watch ad") is hidden while ads are not integrated so nothing about ads reaches your device.
+**Current release status: ads are integrated and the ad SDK runs.** Our ad partner is **Google AdMob**, and the Google Mobile Ads SDK is initialized in the app.
 
-When real ads are enabled in a future release, our ad partner is **Google AdMob**. When you first watch an ad, you may see a consent form (Google's User Messaging Platform / UMP) asking whether ads can be personalized. You can:
+Two things are true about the current build and we state them plainly:
+
+- **Nothing is requested before the consent step.** The SDK is initialized only after Google's User Messaging Platform (UMP) has answered — either that you consented, or that consent is not required in your region. If neither is the case, no ad request is made at all and the "Watch ad" buttons are disabled with the reason shown on them.
+- **Ads currently serve from Google's public test ad unit**, not a revenue-earning one, while the app completes store review and AdMob verification. You may therefore see placeholder "Test Ad" creatives. Data handling is the same either way, which is why this section describes it as live rather than pending.
+
+When you first watch an ad, you may see a consent form (UMP) asking whether ads can be personalized. You can:
 - **Accept** — see ads relevant to your interests (usually higher payout for us; keeps FCCT free)
 - **Decline** — see generic ads, everything else unchanged
 
@@ -136,5 +141,6 @@ We'll post updates here with a new "Effective date." Material changes will trigg
 
 ## Change log
 
+- **2026-08-03** — **ads are now integrated and the Google Mobile Ads SDK is initialized in the app**; §2 and §4 rewritten accordingly (previous text said no ad SDK was loaded and no AAID was read, which stopped being true when ads were switched on). Clarified that no ad request happens before the UMP consent step, and that ads currently serve from Google's public test unit while store review and AdMob verification complete.
 - **2026-07-12** — clarified age gate (13, or 16 in EEA/UK per GDPR Art. 8); reflected anonymous-auth default for fresh installs (no more purely-local "Guest" mode); telemetry rewrite from sampled per-event to session-end aggregate counters; explicitly stated that ads are not integrated in the current release and AAID is not collected; added cloud-save hash-skip note in §8.
 - **2026-07-09** — initial publication.
