@@ -6,7 +6,7 @@ permalink: /privacy/
 
 # Privacy Policy — Fraud Call Center Tycoon
 
-**Effective date:** 2026-08-03
+**Effective date:** 2026-12-24
 **Publisher:** FCCT Studio
 **Contact:** [fcct.support@gmail.com](mailto:fcct.support@gmail.com)
 **App package:** `com.fcctstudio.callcentertycoon`
@@ -29,40 +29,44 @@ We collect only the minimum needed to run the game, keep it working, and improve
 |---|---|---|---|
 | **Account** | Firebase Auth user ID (uid — anonymous by default, or linked to your email or Google account if you choose to sign in), email if you use Email sign-in, Google account ID if you use Google Sign-In | Log you in, sync your save across devices | Until you delete your account or 24 months of inactivity |
 | **Save data** | Your in-game progress: cash balances, workers, upgrades, schemes, timestamps | Cloud-save so you don't lose progress if you switch devices | Same as account |
-| **Gameplay telemetry** | Session start / session end (with per-session aggregates: total taps, crits, mammoths spawned/closed/expired, payout totals and max, closes by role, purchases counter), random session ID, Firebase uid, app version, platform, language, sign-in provider, game stage, and rare event records (raid outcomes, prison events, laundering unlocks, prestige, shop/boost purchases, meta-scam outcomes, short client error messages) | Understand which features work, tune game balance, debug problems, and prevent abuse | Up to 14 months, then deleted or aggregated where feasible |
-| **Advertising data** | Android Advertising ID (AAID), consent status, rewarded-ad placement, ad interaction/reward status | Showing optional rewarded video ads you choose to watch (see §4). The Google Mobile Ads SDK is initialized in the current release and may read the AAID — but **only after** the consent step permits an ad request. | Handled mainly by Google AdMob under Google's policies; we keep only minimal placement/reward records if needed |
-| **Approximate location** | Country/region inferred by service providers from IP address (not GPS) | Regional ad consent/compliance when ads are enabled | Session-only or as retained by the relevant provider |
-| **Device/app info** | Platform, app version, language; ad providers may also receive device model/OS info when ads are enabled | Debugging, compatibility, ad delivery, fraud prevention | Up to 14 months for our telemetry; provider retention varies |
+| **Gameplay telemetry** | Session start and end with totals for the session (taps, in-game sales, payouts, purchases), play time, startup and tutorial steps, game stage reached, rare in-game events (raids, prison, laundering unlocks, prestige, shop and boost use, scam-lure outcomes), whether a rewarded ad was offered, unavailable or failed to load, suspected cheating, short error messages. Each record carries a random session ID, your Firebase uid, app version, platform, language and sign-in type | Understand which features work, tune game balance, debug problems, and prevent abuse | Up to 14 months, then deleted or aggregated where feasible |
+| **Advertising data** | Android Advertising ID and similar device identifiers, consent status, ad interactions, and app and ad performance diagnostics — collected by the Google Mobile Ads SDK, only after the consent step (see §4) | Showing and measuring optional rewarded video ads, personalization where allowed, analytics, fraud prevention | Held by Google under its own policies |
+| **Approximate location** | Country, region or general area estimated from your IP address (never GPS) by Google services, including AdMob | Deciding whether consent is required, delivering and measuring ads, fraud prevention | Held by Google under its own policies; we do not store it |
+| **Device/app info** | Platform, app version, language in our telemetry; Google AdMob also receives technical details about your device, such as its model and Android version | Debugging, compatibility, ad delivery, fraud prevention | Up to 14 months for our telemetry; held by Google under its own policies for AdMob |
 
-**We do NOT collect or access:** your device's precise GPS location, real phone contacts, real call logs, SMS/text messages, photos, microphone input, or web browsing history. The Android Advertising ID is not read by us directly — it is handled by the Google Mobile Ads SDK for ad delivery, and only once the consent step allows an ad request.
+**We do NOT collect or access:** your device's precise GPS location, real phone contacts, real call logs, SMS/text messages, photos, microphone input, or web browsing history. We do not read the Android Advertising ID ourselves — the Google Mobile Ads SDK does, and only after the consent step described in §4.
+
+**Notifications:** if you allow them, reminders are scheduled by the game on your device. We do not use a push-messaging service and do not send your data anywhere to deliver them.
 
 ## 3. Legal bases (GDPR, if you're in the EEA/UK)
 
 - **Contract** — providing you the game service (save, account)
-- **Consent** — personalized ads, where real ads are enabled and consent is legally required. You can decline in the consent form or in Settings → Manage ad consent.
+- **Consent** — ads, where consent is legally required. You can decline in the consent form and change your choice later in Settings → Ads & privacy → Manage ad consent.
 - **Legitimate interest** — security, fraud prevention, product analytics, game balancing, and debugging
 - **Legal obligation** — tax records for in-app purchases (when we roll out IAP)
 
 ## 4. Advertising
 
-FCCT is designed to show **optional rewarded video ads** — short videos you choose to watch in exchange for in-game bonuses. We do NOT show forced interstitials or banners.
+FCCT shows **optional rewarded video ads** — short videos you choose to watch in exchange for in-game bonuses. We do NOT show forced interstitials or banners. Our ad partner is **Google AdMob**, through the Google Mobile Ads SDK.
 
-**Current release status: ads are integrated and the ad SDK runs.** Our ad partner is **Google AdMob**, and the Google Mobile Ads SDK is initialized in the app.
+**When ad data is processed:**
 
-Two things are true about the current build and we state them plainly:
+- **Consent comes first.** When the game starts, Google's User Messaging Platform (UMP) checks whether consent is required in your region and, if it is, shows you a consent form. The ad SDK starts only after you have answered the form, or after UMP reports that consent is not required where you are. Until then no ad is requested.
+- **Ads may be loaded in advance.** After that step, the game may request an ad from AdMob while a "Watch ad" button is on screen, so that the video starts without a delay. This means AdMob can receive the data listed below even if you never tap the button. The video itself plays only if you choose to watch it.
 
-- **Nothing is requested before the consent step.** The SDK is initialized only after Google's User Messaging Platform (UMP) has answered — either that you consented, or that consent is not required in your region. If neither is the case, no ad request is made at all and the "Watch ad" buttons are disabled with the reason shown on them.
-- **Ads currently serve from Google's public test ad unit**, not a revenue-earning one, while the app completes store review and AdMob verification. You may therefore see placeholder "Test Ad" creatives. Data handling is the same either way, which is why this section describes it as live rather than pending.
+**What AdMob collects:** your IP address (used to estimate your approximate location), device identifiers such as the Android Advertising ID, how you interact with the app and with ads, and diagnostic information about how the app and the SDK perform. Google uses it to deliver and measure ads, for analytics, and to prevent fraud, and may personalize ads with it where that is allowed.
 
-When you first watch an ad, you may see a consent form (UMP) asking whether ads can be personalized. You can:
-- **Accept** — see ads relevant to your interests (usually higher payout for us; keeps FCCT free)
-- **Decline** — see generic ads, everything else unchanged
+**Your choices:**
 
-You can change this decision any time: **Settings → Ads & privacy → Manage ad consent**.
+- **In the consent form** (where it is shown) — you can accept or decline personalized ads. If you decline, you may see non-personalized or limited ads, or no ads at all.
+- **In the game, in any region** — open **Settings → Ads & privacy → Manage ad consent** and turn off **Personalized ads**. From then on we ask AdMob for non-personalized ads only. Where the consent form applies, the same button also reopens it so you can change your answer.
+- **On your device** — you can reset or delete your Advertising ID in Android's ads settings.
 
-If you're in California, the same form serves as your CCPA "Do Not Sell / Do Not Share" opt-out.
+Non-personalized ads still use some data, such as your approximate location and device information, to show and measure ads and to prevent fraud.
 
-AdMob's privacy policy: [policies.google.com/technologies/ads](https://policies.google.com/technologies/ads)
+Everything in the game except the ad bonuses works the same whatever you choose.
+
+How Google uses data in ads: [policies.google.com/technologies/ads](https://policies.google.com/technologies/ads)
 
 ## 5. In-app purchases
 
@@ -76,12 +80,13 @@ Refunds are handled through Google Play according to Google Play's policies.
 |---|---|---|
 | Google Firebase (Authentication, Cloud Firestore) | Account, cloud save, custom gameplay telemetry, auth tokens | Login, backend services, cloud save, diagnostics |
 | Google Sign-In / Android Credential Manager | Google ID token, email/display name if provided by Google | Optional Google sign-in |
-| Google AdMob | Advertising ID, coarse region, consent status, ad interaction data | Optional rewarded ads, when enabled |
+| Google AdMob (including the User Messaging Platform) | IP address and the approximate location estimated from it, Advertising ID and similar device identifiers, device information, app and ad interactions, diagnostics, consent status | Optional rewarded ads, consent, ad measurement and analytics, fraud prevention |
+| Google Play (Play Integrity through Firebase App Check, in-app reviews) | Technical signals that the app and device are genuine; a rating or review, if you choose to leave one | Protecting our backend from abuse; letting you rate the game |
 | Google Play Billing | Purchase status, product ID, purchase token/transaction reference | IAP transactions, when enabled |
 
-Each has its own privacy policy — we don't share more than the fields listed above.
+All of these are Google services, and Google handles the data under its own privacy policy, linked below.
 
-We do NOT sell your data. We do NOT share it with data brokers.
+We do NOT sell your data for money. We do NOT share it with data brokers. Personalized advertising can count as "sharing" under some US state laws — see §7 for how to opt out.
 
 Google Privacy Policy: [policies.google.com/privacy](https://policies.google.com/privacy)
 
@@ -92,7 +97,7 @@ Firebase privacy and security information: [firebase.google.com/support/privacy]
 ### Everyone
 - **Access** — email [fcct.support@gmail.com](mailto:fcct.support@gmail.com) and we'll send you a copy of your data
 - **Delete** — Settings → Account → Delete my account (in-app), OR email us. Full instructions and email-based path: [Account & Data Deletion](../data-deletion/). We act within 7 days and complete within 30 days.
-- **Correct** — for account info, edit in Settings; for anything else, email us.
+- **Correct** — email us and tell us what needs correcting.
 
 ### EEA / UK residents
 Additional rights under GDPR:
@@ -107,10 +112,10 @@ Additional rights under CCPA/CPRA:
 - Right to know what personal information we collect
 - Right to delete
 - Right to correct
-- Right to opt out of "sale" or "sharing" (we don't sell, but AdMob personalization can qualify as "sharing" for cross-context behavioral advertising — the ads consent form serves as your opt-out mechanism)
+- Right to opt out of "sale" or "sharing" (we don't sell, but AdMob personalization can qualify as "sharing" for cross-context behavioral advertising — to opt out, open Settings → Ads & privacy → Manage ad consent and turn off Personalized ads)
 - Right to non-discrimination for exercising your rights
 
-Send requests to: [fcct.support@gmail.com](mailto:fcct.support@gmail.com). We verify identity by requiring the request come from the email address linked to your account.
+Send requests to: [fcct.support@gmail.com](mailto:fcct.support@gmail.com). We verify identity by requiring the request come from the email address linked to your account. If you play without signing in, we hold no email for you, so the in-app option is the reliable way to delete your data.
 
 ### Children (under 13)
 FCCT is not for children under 13. We do not knowingly collect data from users under 13. If you believe your child has provided us data, contact us and we will delete it.
@@ -121,8 +126,8 @@ FCCT is not for children under 13. We do not knowingly collect data from users u
 - Saves are HMAC-SHA256 signed (tamper-evident)
 - Cloud saves are uploaded on a throttled schedule and skipped when the payload is unchanged (SHA-256 content hash), which minimises the amount of data leaving your device
 - New installs are automatically signed in with **Firebase anonymous authentication** — a random uid with no personal identifiers (no email, no name required)
-- Firebase App Check will be required before we allow public production traffic (planned before soft launch)
-- Passwords (if you use Email sign-in) are hashed by Firebase Auth using PBKDF2 — we never see the plaintext
+- The app includes Firebase App Check with Google Play Integrity, which helps tell the genuine app apart from modified copies and scripts
+- Passwords (if you use Email sign-in) are handled by Firebase Auth and stored only in hashed form — we never store or see the plaintext
 
 ## 9. International data transfers
 
@@ -130,7 +135,7 @@ Firebase, Google Play, and AdMob may process data in countries other than where 
 
 ## 10. Changes to this policy
 
-We'll post updates here with a new "Effective date." Material changes will trigger an in-app notification.
+We'll post updates here with a new "Effective date." We will announce material changes in the app or in the release notes on Google Play.
 
 ## 11. Contact
 
@@ -141,6 +146,7 @@ We'll post updates here with a new "Effective date." Material changes will trigg
 
 ## Change log
 
+- **2026-12-24** — §4 rewritten: the app serves real AdMob ads (the note about Google's test ad unit is gone), ads may be loaded in advance after the consent step, and the ways to turn off personalized ads are listed, including for California. §2 and §6 now name everything AdMob collects (approximate location from IP address, app interactions, diagnostics, device identifiers) and give a fuller list of our own telemetry. Added local notifications, Play Integrity and in-app reviews. Corrected how passwords are stored, how to correct your data and how we announce changes.
 - **2026-08-03** — **ads are now integrated and the Google Mobile Ads SDK is initialized in the app**; §2 and §4 rewritten accordingly (previous text said no ad SDK was loaded and no AAID was read, which stopped being true when ads were switched on). Clarified that no ad request happens before the UMP consent step, and that ads currently serve from Google's public test unit while store review and AdMob verification complete.
 - **2026-07-12** — clarified age gate (13, or 16 in EEA/UK per GDPR Art. 8); reflected anonymous-auth default for fresh installs (no more purely-local "Guest" mode); telemetry rewrite from sampled per-event to session-end aggregate counters; explicitly stated that ads are not integrated in the current release and AAID is not collected; added cloud-save hash-skip note in §8.
 - **2026-07-09** — initial publication.
